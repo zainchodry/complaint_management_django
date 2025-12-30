@@ -1,0 +1,50 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+env/
+venv/
+ENV/
+.env
+*.egg-info/
+*.egg
+build/
+dist/
+
+# Django stuff
+*.log
+db.sqlite3
+
+# IDE specific files
+.idea/
+.vscode/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Test coverage reports
+.coverage
+*.cover
+.hypothesis/
+
+# Pytest cache
+.pytest_cache/
+
+# Mypy
+.mypy_cache/
+
+# Pylint
+pylint.log
+
+# Other
+*.bak
+*.swp
+*.swo
+*.tmp
+*.orig

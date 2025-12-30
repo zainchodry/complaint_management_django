@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .complaint-container {
+        max-width: 500px;
+        margin: 50px auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        font-family: Arial, sans-serif;
+    }
+
+    .complaint-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    .complaint-container form p {
+        margin-bottom: 15px;
+    }
+
+    .complaint-container input,
+    .complaint-container textarea,
+    .complaint-container select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        transition: border-color 0.3s;
+    }
+
+    .complaint-container input:focus,
+    .complaint-container textarea:focus,
+    .complaint-container select:focus {
+        outline: none;
+        border-color: #007bff;
+    }
+
+    .complaint-container button {
+        width: 100%;
+        padding: 12px;
+        background-color: #007bff;
+        border: none;
+        border-radius: 6px;
+        color: #fff;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    .complaint-container button:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+<div class="complaint-container">
+    <h2>Create Complaint</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
+    </form>
+</div>
+{% endblock %}

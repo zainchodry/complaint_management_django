@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .profile-edit-container {
+        max-width: 500px;
+        margin: 60px auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        font-family: Arial, sans-serif;
+    }
+
+    .profile-edit-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    .profile-edit-container form p {
+        margin-bottom: 15px;
+    }
+
+    .profile-edit-container label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+        font-size: 14px;
+        color: #333;
+    }
+
+    .profile-edit-container input,
+    .profile-edit-container select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+    .profile-edit-container input:focus,
+    .profile-edit-container select:focus {
+        outline: none;
+        border-color: #007bff;
+    }
+
+    .profile-edit-actions {
+        display: flex;
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .btn {
+        flex: 1;
+        padding: 12px;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        text-align: center;
+        text-decoration: none;
+        border: none;
+        transition: background-color 0.3s;
+    }
+
+    .btn-save {
+        background-color: #28a745;
+        color: #fff;
+    }
+
+    .btn-save:hover {
+        background-color: #218838;
+    }
+
+    .btn-cancel {
+        background-color: #6c757d;
+        color: #fff;
+    }
+
+    .btn-cancel:hover {
+        background-color: #545b62;
+    }
+</style>
+
+<div class="profile-edit-container">
+    <h2>Edit Profile</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div class="profile-edit-actions">
+            <button type="submit" class="btn btn-save">
+                Save Changes
+            </button>
+
+            <a href="{% url 'accounts:profile' %}" class="btn btn-cancel">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

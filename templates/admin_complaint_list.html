@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .admin-complaints-container {
+        max-width: 1000px;
+        margin: 50px auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        font-family: Arial, sans-serif;
+    }
+
+    .admin-complaints-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 12px 15px;
+        text-align: left;
+        font-size: 14px;
+    }
+
+    .admin-table th {
+        background-color: #343a40;
+        color: #ffffff;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .admin-table tr {
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    .admin-table tr:hover {
+        background-color: #f4f6f9;
+    }
+
+    .admin-table td {
+        color: #333;
+    }
+
+    .status {
+        font-weight: bold;
+        text-transform: capitalize;
+    }
+
+    .status-open {
+        color: #dc3545;
+    }
+
+    .status-in-progress {
+        color: #ffc107;
+    }
+
+    .status-resolved {
+        color: #28a745;
+    }
+
+    .review-btn {
+        padding: 6px 12px;
+        background-color: #007bff;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 13px;
+        transition: background-color 0.3s;
+    }
+
+    .review-btn:hover {
+        background-color: #0056b3;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 20px;
+        color: #888;
+    }
+</style>
+
+<div class="admin-complaints-container">
+    <h2>All Complaints</h2>
+
+    <table class="admin-table">
+        <tr>
+            <th>User</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for complaint in complaints %}
+        <tr>
+            <td>{{ complaint.user.email }}</td>
+            <td>{{ complaint.title }}</td>
+            <td class="status status-{{ complaint.status|lower|slugify }}">
+                {{ complaint.status }}
+            </td>
+            <td>
+                <a href="{% url 'complaints:admin_complaint_detail' complaint.id %}"
+                   class="review-btn">
+                    Review
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="no-data">No complaints available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
